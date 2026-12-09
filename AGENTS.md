@@ -3,7 +3,7 @@
 <!-- LINQORA_SHARED_AGENT_GUIDELINES:BEGIN -->
 # Guias Compartidas Para Agentes Linqora
 
-Fecha de ultima revision: 2026-10-25.
+Fecha de ultima revision: 2026-12-09.
 
 Estas reglas pueden sincronizarse dentro de `AGENTS.md` usando marcadores
 controlados. Las reglas locales de cada repo deben permanecer fuera del bloque
@@ -40,6 +40,20 @@ Antes de planificar o implementar cambios:
   pedido explicito para una tarea operativa concreta.
 - No copiar tokens al chat ni a documentacion.
 - Documentar problemas operativos repetibles sin incluir valores sensibles.
+- Para cambios con impacto en auth, autorizacion, tenant, pagos, PII, uploads,
+  webhooks, email, logs, dependencias, CI o infraestructura, documentar abuse
+  cases y validaciones proporcionales al riesgo.
+- Un scanner omitido, fallido, bloqueado o inaccesible no equivale a un
+  resultado limpio. Registrar la limitacion y mantener el inventario abierto.
+- Al corregir un hallazgo, conservar su ID y documentar causa, correccion,
+  control preventivo, prueba de no regresion, evidencia y riesgo residual.
+- No cerrar hallazgos solo porque el codigo compila o el scanner deja de
+  reportar. Reconciliar issue, GitHub Project, registro de hallazgos y estado
+  central; una recurrencia reabre el hallazgo y revisa el control preventivo.
+- Aplicar el proceso de
+  `linqora-project/docs/compliance/vulnerability-management.md` y el registro
+  `linqora-project/docs/security/security-findings-register.md` para auditorias
+  y remediaciones cross-repo.
 
 ## Pagos Y Perfil PCI-Ready
 
